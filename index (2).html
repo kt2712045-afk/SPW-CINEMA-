@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>SPW CINEMA — Secret Premium World</title>
+<style>
+:root{--gold:#d7ad55;--gold2:#f3d58b;--bg:#080808;--panel:#141414;--muted:#aaa}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#f7f3e9;font-family:Arial,Helvetica,sans-serif}
+button,input{font:inherit}button{cursor:pointer}
+header{position:sticky;top:0;z-index:10;background:#090909ed;backdrop-filter:blur(12px);border-bottom:1px solid #302719}
+.nav{max-width:1180px;margin:auto;padding:15px 20px;display:flex;align-items:center;gap:20px;justify-content:space-between}
+.brand{font-weight:900;letter-spacing:2px;color:var(--gold2);font-size:21px}.brand small{display:block;font-size:9px;letter-spacing:4px;color:#c4a66c;margin-top:3px}
+.navlinks{display:flex;gap:18px}.navlinks a{color:#ddd;text-decoration:none;font-size:13px}.navlinks a:hover{color:var(--gold2)}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+.hero{min-height:390px;display:flex;align-items:center;padding:55px 0;background:radial-gradient(ellipse at 78% 45%,#71511b55,transparent 35%),linear-gradient(110deg,#080808 30%,#1b160d 100%);border-bottom:1px solid #2b2418}
+.hero-content{max-width:650px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:4px;font-weight:bold}.hero h1{font-size:clamp(38px,7vw,68px);line-height:.98;margin:14px 0;color:#fff}.hero h1 span{color:var(--gold2)}.hero p{color:#c4c0b8;line-height:1.7;max-width:540px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{border:1px solid var(--gold);background:linear-gradient(135deg,#f0d28a,#b9852e);color:#17120a;padding:12px 19px;border-radius:5px;font-weight:800}.btn.secondary{background:transparent;color:var(--gold2)}
+.section{padding:30px 0}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.section h2{font-size:22px;margin:0}.gold{color:var(--gold2)}
+.searchbox{display:flex;gap:8px;max-width:380px;width:100%}.searchbox input{min-width:0;flex:1;background:#141414;border:1px solid #403522;border-radius:5px;color:white;padding:11px 13px;outline:none}.searchbox input:focus{border-color:var(--gold)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 20px}.chip{background:#151515;color:#ddd;border:1px solid #393126;padding:8px 14px;border-radius:30px;font-size:12px}.chip.active,.chip:hover{background:#c99b48;color:#17120a;border-color:#c99b48}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.card{background:var(--panel);border:1px solid #29241b;border-radius:8px;overflow:hidden;transition:.2s}.card:hover{transform:translateY(-4px);border-color:#a98442}.poster{height:210px;display:flex;align-items:end;padding:14px;background:linear-gradient(145deg,#47351b,#111 68%);position:relative;overflow:hidden}.poster:before{content:"";position:absolute;width:180px;height:180px;border:1px solid #e8c87966;border-radius:50%;top:-45px;right:-40px;box-shadow:0 0 50px #d5a94b22}.poster:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000b,transparent 65%)}.poster span{z-index:1;font-size:25px;font-weight:900;letter-spacing:1px;color:#f5d994;text-shadow:0 2px 8px #000}
+.card-body{padding:13px}.card h3{font-size:15px;margin:0 0 7px}.meta{color:#aaa;font-size:11px}.card-actions{display:flex;gap:8px;margin-top:12px}.smallbtn{flex:1;padding:8px 9px;border-radius:4px;border:1px solid #65502c;background:#1d1a14;color:#f1d18a;font-size:11px}.smallbtn:hover{background:#3b2c14}
+.empty{color:#aaa;padding:24px 0}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.feature{padding:18px;background:#121212;border:1px solid #302719;border-radius:7px}.feature b{color:var(--gold2)}.feature p{font-size:13px;color:#aaa;line-height:1.5;margin-bottom:0}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.plan{background:#121212;border:1px solid #3b3020;padding:18px;border-radius:7px}.plan h3{margin:0 0 10px;color:var(--gold2)}.price{font-size:25px;font-weight:bold}.plan p{color:#aaa;font-size:12px;line-height:1.5}
+footer{border-top:1px solid #302719;color:#888;text-align:center;padding:24px;font-size:11px;line-height:1.7}
+.modal{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;padding:20px;z-index:30}.modal.show{display:flex}.modalbox{max-width:430px;width:100%;background:#15130f;border:1px solid #a98442;border-radius:9px;padding:22px}.modalbox h3{color:var(--gold2);margin-top:0}.modalbox p{color:#ccc;line-height:1.6;font-size:14px}.modalbox .btn{margin-top:10px}
+#intro{position:fixed;inset:0;background:radial-gradient(circle at center,#211a0d,#030303 68%);z-index:50;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:opacity .7s}
+.earth{width:130px;height:130px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff0b8,#d7a443 38%,#76501d 68%,#17110a);box-shadow:0 0 55px #d9a84988, inset -18px -10px 25px #0009;animation:turn 5s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.introtitle{font-size:clamp(28px,7vw,46px);font-weight:900;letter-spacing:5px;color:#f5d994;margin-top:22px;opacity:0;animation:appear 1s 1.2s forwards}.introtag{font-size:10px;letter-spacing:5px;color:#b99b60;margin-top:8px;opacity:0;animation:appear 1s 1.7s forwards}
+@keyframes appear{to{opacity:1}}.skip{position:absolute;right:20px;bottom:22px;background:transparent;border:1px solid #9a783c;color:#e8ca83;padding:8px 15px;border-radius:20px}
+@media(min-width:1100px){
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+  .poster{height:230px}
+  .card-body{padding:15px}
+}
+@media(min-width:701px) and (max-width:1099px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .poster{height:190px}
+}
+@media(max-width:700px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .navlinks{display:none}
+  .poster{height:clamp(112px,34vw,165px)}
+}
+
+@media(max-width:600px){
+  html,body{width:100%;max-width:100%;overflow-x:hidden}\n  main,.section,.hero{max-width:100%;overflow-x:clip}
+  .wrap{width:100%;max-width:100%;padding:0 12px}
+  .nav{padding:12px;gap:8px}.brand{font-size:17px;letter-spacing:1px}.brand small{font-size:8px;letter-spacing:2px}
+  .hero{min-height:300px;padding:32px 0}.hero h1{font-size:clamp(34px,9vw,48px)}.hero p{font-size:14px}
+  .section{padding:24px 0}.section h2{font-size:19px}
+  .section-head{align-items:stretch;flex-direction:column}.searchbox{max-width:none}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .card{min-width:0}.poster{height:clamp(112px,34vw,165px);padding:9px}.poster span{font-size:clamp(13px,4vw,19px);overflow-wrap:anywhere}
+  .card-body{padding:9px}.card h3{font-size:13px;line-height:1.25}.meta{font-size:10px}
+  .card-actions{gap:5px}.smallbtn{font-size:10px;padding:8px 3px;min-width:0}
+  .filters{gap:6px}.chip{padding:7px 10px;font-size:11px}
+  .feature-grid,.plans{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="intro">
+  <div class="earth"></div>
+  <div class="introtitle">SPW CINEMA</div>
+  <div class="introtag">SECRET PREMIUM WORLD</div>
+  <button class="skip" onclick="closeIntro()">Skip intro</button>
+</div>
+<header><div class="nav">
+  <div class="brand">SPW CINEMA<small>SECRET PREMIUM WORLD</small></div>
+  <nav class="navlinks"><a href="#home">Home</a><a href="#catalogue">Explore</a><a href="#favorites">Favorites</a><a href="#plans">Plans</a></nav>
+  <button class="btn secondary" onclick="openModal('profile')">Profile</button>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="wrap"><div class="hero-content">
+  <div class="eyebrow">YOUR ENTERTAINMENT WORLD</div>
+  <h1>Enter the <span>Premium</span><br>World.</h1>
+  <p>Discover anime, adventure, comedy and spooky stories in one clean, easy-to-use demo experience.</p>
+  <div class="actions"><a class="btn" href="#catalogue" style="text-decoration:none">Explore titles</a><button class="btn secondary" onclick="openModal('about')">About SPW</button></div>
+</div></div></section>
+<section class="section wrap" id="catalogue">
+  <div class="section-head"><h2>Explore <span class="gold">Catalogue</span></h2><div class="searchbox"><input id="search" placeholder="Search titles..." oninput="render()"><button class="btn" onclick="document.getElementById('search').value='';render()">Clear</button></div></div>
+  <div class="filters" id="filters"></div><div class="grid" id="catalogueGrid"></div>
+</section>
+<section class="section wrap" id="favorites"><div class="section-head"><h2>Your <span class="gold">Favorites</span></h2></div><div class="grid" id="favoriteGrid"></div></section>
+<section class="section wrap"><div class="section-head"><h2>Made for <span class="gold">every screen</span></h2></div>
+<div class="feature-grid">
+ <div class="feature"><b>Easy discovery</b><p>Search and browse by genre with a simple layout.</p></div>
+ <div class="feature"><b>Personal watchlist</b><p>Save demo titles in your browser using the favorite button.</p></div>
+ <div class="feature"><b>Family-friendly controls</b><p>Future-ready space for profiles and parent-managed viewing settings.</p></div>
+</div></section>
+<section class="section wrap" id="plans"><div class="section-head"><h2>Membership <span class="gold">concept</span></h2></div>
+<div class="plans">
+ <div class="plan"><h3>Starter</h3><div class="price">Free</div><p>Demo plan concept. Explore the interface.</p></div>
+ <div class="plan"><h3>Monthly</h3><div class="price">₹99 <small>/ month</small></div><p>Draft pricing idea only. No payment is collected on this demo.</p></div>
+ <div class="plan"><h3>Yearly</h3><div class="price">₹167 <small>/ year*</small></div><p>*Draft concept; final price and terms need to be confirmed before launch.</p></div>
+</div></section>
+</main>
+<footer>© 2026 SPW CINEMA — Secret Premium World<br>This is a front-end prototype, not a live streaming service. Only add content you own or are licensed to distribute. No payments or movie streams are active.</footer>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modalbox"><h3 id="modalTitle"></h3><p id="modalText"></p><button class="btn" onclick="closeModal()">Close</button></div></div>
+<script>
+const titles=[
+ {id:1,name:"Naruto",genre:"Anime",year:"Anime • Demo title",tag:"NARUTO",desc:"An anime catalogue placeholder for your future licensed content."},
+ {id:2,name:"Open Skies",genre:"Adventure",year:"Adventure • Demo title",tag:"OPEN SKIES",desc:"An adventure placeholder for the SPW catalogue."},
+ {id:3,name:"The Quiet House",genre:"Horror",year:"Horror • Demo title",tag:"QUIET HOUSE",desc:"A spooky catalogue placeholder. Add only age-appropriate, licensed content."},
+ {id:4,name:"Good Day Club",genre:"Comedy",year:"Comedy • Demo title",tag:"GOOD DAY",desc:"A light comedy placeholder for your future catalogue."},
+ {id:5,name:"Golden Horizon",genre:"Adventure",year:"Adventure • Demo title",tag:"HORIZON",desc:"A sample title card for the website design."},
+ {id:6,name:"Moonlight Tales",genre:"Anime",year:"Anime • Demo title",tag:"MOONLIGHT",desc:"A sample anime title card for the website design."}
+];
+const genres=["All","Anime","Horror","Comedy","Adventure"];
+let active="All";let favorites=JSON.parse(localStorage.getItem("spw-favorites")||"[]");
+function closeIntro(){const el=document.getElementById("intro");el.style.opacity="0";setTimeout(()=>el.remove(),750)}
+setTimeout(()=>{if(document.getElementById("intro"))closeIntro()},5000);
+function card(t){return `<article class="card"><div class="poster"><span>${t.tag}</span></div><div class="card-body"><h3>${t.name}</h3><div class="meta">${t.year}</div><div class="card-actions"><button class="smallbtn" onclick="details(${t.id})">Details</button><button class="smallbtn" onclick="toggleFavorite(${t.id})">${favorites.includes(t.id)?"★ Saved":"☆ Favorite"}</button></div></div></article>`}
+function render(){
+ document.getElementById("filters").innerHTML=genres.map(g=>`<button class="chip ${active===g?"active":""}" onclick="setGenre('${g}')">${g}</button>`).join("");
+ const q=document.getElementById("search").value.toLowerCase();
+ const shown=titles.filter(t=>(active==="All"||t.genre===active)&&(t.name.toLowerCase().includes(q)||t.genre.toLowerCase().includes(q)));
+ document.getElementById("catalogueGrid").innerHTML=shown.length?shown.map(card).join(""):'<div class="empty">No matching titles found.</div>';
+ const fav=titles.filter(t=>favorites.includes(t.id));
+ document.getElementById("favoriteGrid").innerHTML=fav.length?fav.map(card).join(""):'<div class="empty">No favorites yet. Tap ☆ Favorite on any title.</div>';
+}
+function setGenre(g){active=g;render()}
+function toggleFavorite(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem("spw-favorites",JSON.stringify(favorites));render()}
+function details(id){const t=titles.find(x=>x.id===id);openModal(t.name,t.desc+" This card is a design demo; playback is not connected.")}
+function openModal(type){const content={profile:["Profile","Profile and secure sign-in are planned features. This prototype does not collect account details."],about:["SPW CINEMA","SPW means Secret Premium World. This is a single-file website prototype with a gold-and-black theme."]};const data=content[type]||[type,""];document.getElementById("modalTitle").textContent=data[0];document.getElementById("modalText").textContent=data[1];document.getElementById("modal").classList.add("show")}
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+render();
+</script>
+</body>
+</html>
